@@ -42,7 +42,11 @@ export function EmptyState() {
       <div className="space-y-2">
         <h3 className="text-2xl font-semibold">No Yjs Document Loaded</h3>
         <p className="text-muted-foreground max-w-md">
-          Import a yjs document by uploading a file or connect to online ydoc
+          Connect via y-websocket using the `url` query param, or load a snapshot
+          from a file/URL.
+        </p>
+        <p className="text-muted-foreground max-w-md text-sm">
+          Example: <code>?url=wss%3A%2F%2Fdemos.yjs.dev%2Fws%2Fmy-room</code>
         </p>
       </div>
       <Button onClick={handleLoadExample} size="lg" disabled={loading}>

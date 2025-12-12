@@ -6,9 +6,17 @@ export class WebSocketConnectProvider implements ConnectProvider {
   doc: Y.Doc;
   private provider: WebsocketProvider;
 
-  constructor(url: string, room: string, doc: Y.Doc) {
+  constructor(
+    url: string,
+    room: string,
+    doc: Y.Doc,
+    opts?: { params?: Record<string, string> },
+  ) {
     this.doc = doc;
-    this.provider = new WebsocketProvider(url, room, doc);
+    this.provider = new WebsocketProvider(url, room, doc, {
+      connect: false,
+      params: opts?.params ?? {},
+    });
   }
 
   connect() {
